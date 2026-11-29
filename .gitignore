@@ -1,0 +1,9 @@
+.vs/
+**/bin/
+**/obj/
+**/node_modules/
+**/.angular/
+**/wwwroot/
+**/dist/
+.env
+*.user
