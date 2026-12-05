@@ -1,127 +1,137 @@
-# Dheeraj M Katwe — Developer Portfolio
+# Dheeraj M Katwe — Java Full Stack Portfolio
 
-A full-stack portfolio built with Angular 21, TypeScript, ASP.NET Core Web API (.NET 10), and optional PostgreSQL / Entity Framework Core. The original resume PDF is included. The interface uses custom responsive CSS, not Tailwind, to avoid an extra build dependency. The portfolio works without a database or email service by default.
+Migrated from the supplied Angular / ASP.NET Core / PostgreSQL project to React (JavaScript + Vite), Java 21 / Spring Boot 3.5, and optional MySQL 8.4 / Spring Data JPA / Hibernate. The original CSS, favicon, two project case studies, conceptual previews, theme toggle, navigation, contact form and responsive layout are retained. The personal profile reflects the supplied December 2026 resume. The old client projects keep their historical technology labels (they were not themselves supplied for migration). The Java portfolio is a new implementation, not evidence of past Java employment or mastery.
 
-## 1. Open and run in Visual Studio 2026 (Windows)
+## 1. Install on Windows
 
-1. Install Visual Studio 2026 with the **ASP.NET and web development** workload and the **.NET 10 SDK**. Install **Node.js 22 LTS (22.12 or newer)** or another supported Node.js version (20.19+, 24.x). Ensure `node --version`, `npm --version`, and `dotnet --version` work in a new terminal; restart Visual Studio after installing Node.
-2. Extract the ZIP to a normal writable folder (e.g. `C:\Projects\DheerajPortfolio`). Open `DheerajPortfolio.sln` in Visual Studio.
-3. If necessary, right-click `Portfolio.Server` in Solution Explorer and choose **Set as Startup Project**. Choose the `Portfolio.Server` launch profile (not IIS Express).
-4. Press **F5** (debug) or **Ctrl+F5** (without debugging). MSBuild installs Angular dependencies when missing, builds the Angular app into `Portfolio.Server/wwwroot`, then builds and starts the ASP.NET Core server. NuGet and npm require internet on the first build. Open **http://localhost:5198** if your browser does not open automatically.
-5. For a local contact form, submit a test message; by default the app opens your installed email client with a filled-in draft. It does not claim to send it. No PostgreSQL or Docker is needed to run the default portfolio.
+- Google Antigravity: https://antigravity.google/ (open the extracted project folder).
+- Node.js **22 LTS** (22.12 or newer): https://nodejs.org/en/download — includes npm.
+- Eclipse Temurin **JDK 21**: https://adoptium.net/temurin/releases/ — choose Windows x64 MSI (or your machine architecture); enable JAVA_HOME and PATH in the installer.
+- Apache Maven **3.9.x**: https://maven.apache.org/download.cgi — extract the binary archive and add its `bin` folder to Windows PATH. This project does not bundle Maven Wrapper; use `mvn`.
+- Git: https://git-scm.com/download/win
+- Docker Desktop: https://www.docker.com/products/docker-desktop/ — already installed per your note; start it if using MySQL. MySQL Workbench and Postman are optional.
 
-If the build fails, check the Visual Studio Output window (Build). If a port is busy, change `applicationUrl` in `Portfolio.Server/Properties/launchSettings.json` and update the Angular proxy target if using the separate frontend dev server. This local profile uses HTTP; use HTTPS behind your public hosting proxy.
+Restart Antigravity after installing dependencies. In its PowerShell terminal, check `node -v`, `npm -v`, `java -version`, `mvn -v`, `git --version` and (optional) `docker compose version`. The initial npm/Maven/Docker downloads require internet. If PowerShell blocks npm.ps1, use `npm.cmd` instead of `npm`.
 
-## 2. Terminal alternative
+## 2. Quickest way to view the portfolio
 
-From the extracted solution root:
-
-```powershell
-dotnet restore
-dotnet run --project Portfolio.Server
-```
-
-The project builds Angular automatically. For frontend-only iteration with hot reload (in another terminal while the server is running):
+Extract this ZIP. In Antigravity, open the `portfolio-java` folder (the folder that contains `frontend`, `backend`, `compose.yaml`). Open a terminal in that folder:
 
 ```powershell
-cd Portfolio.Server/ClientApp
+cd frontend
 npm install
-npm start
+npm run dev
 ```
 
-Open `http://localhost:4200`. The proxy forwards `/api` to the .NET server on port 5198. If you change dependency versions, run `npm install` explicitly before building again. The archive contains pinned direct package versions; npm generates `package-lock.json` on the first install. Commit that file for reproducible future installs.
+Open http://localhost:5173. React renders the whole site; no database or backend is necessary to preview the portfolio. The first install creates `frontend/package-lock.json`; keep and commit it. For a local production build run `npm run build` and `npm run preview` (the preview URL is shown in terminal). The preview build uses the configured public contact endpoint, so avoid sending test messages to it.
 
-## 3. Personalize
+## 3. Run Java backend locally (second terminal)
 
-- Edit `Portfolio.Server/ClientApp/src/app/portfolio.data.ts`: profile details, social URLs, project content, screenshots, certificates and availability status. Empty social links and certificate URLs are hidden. The illustrative code card and a few headings/statistics are in `home.component.ts`; update these too if your name or experience changes.
-- The real uploaded resume is at `Portfolio.Server/ClientApp/public/assets/resume/Dheeraj_M_Katwe_Resume.pdf`. Replace it with a PDF of the same name to update it.
-- Place genuine, redacted project screenshots in `ClientApp/public/assets/projects/` and set a project's `screenshot` to `assets/projects/filename.webp`. If missing or failing to load, the app displays a clearly labeled conceptual dashboard. These are **not** real project screenshots.
-- Add your actual LinkedIn and GitHub URLs in `portfolio.data.ts`. Only add live demo / repo links you have permission to share. Never include customer financial or private data.
-- Add certificate files in `ClientApp/public/assets/certificates/` and set each certificate URL.
-- Theme colors and styling: `ClientApp/src/styles.css`. SEO metadata and Person JSON-LD: `ClientApp/src/index.html`. Add a canonical URL, Open Graph image URL and sitemap after selecting a real domain. Case studies have dynamic page titles and descriptions; this version is client-rendered (not SSR/prerendered).
-- Review the phone number, email and PDF before deploying publicly; they are the contact details in your resume.
-
-## 4. Optional real contact delivery
-
-Default settings: `Contact:Enabled` is false and there is no connection string. The browser uses a mailto fallback. To enable server-side delivery, configure SMTP or PostgreSQL (or both), then restart the app. Keep passwords in user secrets or deployment environment variables, not tracked config files.
-
-### SMTP email delivery
-
-From the solution root (replace sample settings with your actual SMTP provider; use an app password if required):
+From the project root:
 
 ```powershell
-dotnet user-secrets set "Contact:Enabled" "true" --project Portfolio.Server
-dotnet user-secrets set "Contact:SmtpHost" "smtp.example.com" --project Portfolio.Server
-dotnet user-secrets set "Contact:SmtpPort" "587" --project Portfolio.Server
-dotnet user-secrets set "Contact:SmtpUser" "your-smtp-user" --project Portfolio.Server
-dotnet user-secrets set "Contact:SmtpPassword" "your-smtp-password" --project Portfolio.Server
-dotnet user-secrets set "Contact:From" "verified-sender@example.com" --project Portfolio.Server
-dotnet user-secrets set "Contact:To" "dheerajmkatwe@gmail.com" --project Portfolio.Server
+cd backend
+mvn test
+mvn spring-boot:run
 ```
 
-SMTP uses STARTTLS. Use your provider's verified sender and settings. The app sends the visitor's email as Reply-To. User secrets are loaded in Development; use environment variables in production (e.g. `Contact__Enabled`, `Contact__SmtpHost`, `Contact__SmtpPassword`).
+Open http://localhost:8080/api/health — expected JSON `{"status":"ok"}`. Open http://localhost:8080/api/contact/config — default `{"mode":"mailto"}`. Vite proxies `/api` to port 8080 in development. Keep the first frontend terminal running. The frontend contact form uses an email draft in local mode unless the inbox is enabled. It does not claim the email has been sent. The Spring server serves APIs only; open the frontend on port 5173, not 8080.
 
-### PostgreSQL inbox (optional)
+## 4. Enable MySQL contact inbox (optional, for actual Java + database practice)
 
-Install Docker Desktop, copy `.env.example` to `.env`, set a strong password, then run:
+Stop any running backend with Ctrl+C. Start Docker Desktop. In a terminal at the project root:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+Replace both sample passwords with strong, distinct passwords. Save `.env`. It is ignored by Git. Then:
 
 ```powershell
 docker compose up -d
-dotnet user-secrets set "Contact:Enabled" "true" --project Portfolio.Server
-dotnet user-secrets set "ConnectionStrings:Portfolio" "Host=localhost;Port=5432;Database=portfolio;Username=portfolio;Password=YOUR_PASSWORD" --project Portfolio.Server
+docker compose ps
 ```
 
-The server creates the `Messages` table on startup using EF Core EnsureCreated for this small optional database. Use a dedicated database. If only PostgreSQL is configured, contact submissions are stored but not emailed; view them using your database client (`SELECT * FROM "Messages" ORDER BY "CreatedAt" DESC;`). If both are configured, messages are stored and emailed; if SMTP fails after storage, the response reports delivery not confirmed and the record may still exist. There is no public inbox/admin route. For production database evolution use reviewed EF migrations rather than EnsureCreated, and set retention/privacy policies before collecting personal data.
+Wait until MySQL reports healthy. The new volume `portfolio_mysql` is separate from the old PostgreSQL volume. Do not delete the old database volume; the migration does not convert old data.
 
-API endpoints:
-
-- `GET /api/health` — process health.
-- `GET /api/contact/config` — reports the current contact mode.
-- `POST /api/contact` — validates fields, checks a honeypot, rate-limits requests, and sends and/or saves messages if enabled.
-
-For public hosting, use HTTPS, secure configuration, a provider-appropriate spam mitigation strategy and proxy-aware rate limiting. The simple local per-IP limiter is not a distributed production anti-abuse solution.
-
-## 5. Publish
+In the backend terminal, from project root (replace the password with exactly the value in `.env`; use a single-quoted PowerShell string):
 
 ```powershell
-dotnet publish Portfolio.Server/Portfolio.Server.csproj -c Release -o ./publish
+$env:DB_PASSWORD = 'YOUR_MYSQL_USER_PASSWORD'
+$env:SPRING_PROFILES_ACTIVE = 'inbox'
+cd backend
+mvn spring-boot:run
 ```
 
-The Angular production output is included under `publish/wwwroot`. Deploy the entire `publish` directory to a .NET 10 compatible host, such as an Azure App Service configured for .NET 10, with the appropriate environment variables. On a local machine with .NET 10: `cd publish; dotnet Portfolio.Server.dll`. A static-only alternative is to run `npm run build` in ClientApp and deploy the generated `Portfolio.Server/wwwroot` directory to a static host with an SPA fallback to `index.html`; contact uses email draft fallback in that mode. On a static host, configure a real domain and routing rules, and verify direct navigation to the case-study pages.
+Compose loads `.env` for the database, but Maven does not automatically read it, so the environment variable above is required. Defaults: MySQL at localhost:3306, database `portfolio`, user `portfolio`. Override `DB_URL` and `DB_USER` if needed. Spring creates/updates the `contact_messages` table for this local demo. Production use should adopt managed migrations and privacy/retention safeguards. Test `GET /api/contact/config` again: expected `{"mode":"inbox"}`. Submit dummy contact data at localhost:5173; it should be saved to MySQL, not emailed. To inspect:
 
-## 6. Structure
-
-```text
-DheerajPortfolio.sln
-Portfolio.Server/
-  Portfolio.Server.csproj
-  Program.cs                 ASP.NET Core API, static hosting, optional EF Core
-  appsettings.json
-  Properties/launchSettings.json
-  ClientApp/
-    angular.json
-    package.json
-    public/assets/resume/    Original resume
-    src/
-      app/                   Data, layout, home, contact, preview, project routes
-      styles.css             Responsive dark/light design
-      main.ts                Angular bootstrap and routes
-compose.yaml                 Optional PostgreSQL
-.env.example
-README.md
+```powershell
+docker compose exec mysql mysql -u portfolio -p portfolio
 ```
 
-## 7. First-run verification checklist
+Enter the MySQL user password, then execute `SELECT id, name, subject, created_at FROM contact_messages ORDER BY id DESC;` and `exit;`.
 
-- Build in Visual Studio and confirm the home page loads; check browser console for errors.
-- Visit both case studies and refresh each URL directly: `/projects/farmhouse-booking`, `/projects/payment-diary`.
-- Check mobile navigation, theme toggle persistence and keyboard focus.
-- Download and open the included PDF, and test the email link and copy action.
-- Verify invalid contact inputs show an error; confirm the default contact action opens an email draft without reporting a successful send.
-- Visit `/api/health` and `/api/contact/config`; the latter should report `mailto` by default.
-- If configuring SMTP/database, test a real submission and check delivery/storage before deploying.
-- Run `dotnet publish` and test the published output separately. Run Lighthouse and accessibility checks on the hosted site; no measured score is claimed.
+To return to default mode: stop Java, run `Remove-Item Env:SPRING_PROFILES_ACTIVE -ErrorAction SilentlyContinue`, and restart Maven. To stop MySQL without deleting data, run `docker compose down` from root.
 
-## Validation status
+Optional backend image: `docker build -t dheeraj-portfolio-api ./backend`, then `docker run --rm -p 8080:8080 dheeraj-portfolio-api` (default no-DB mode). Docker Compose is used for MySQL; Java normally runs directly via Maven.
 
-This source package was assembled and structurally checked in a Linux environment without the .NET SDK, Visual Studio, or Angular dependencies. Registry access was unavailable. Full Angular template compilation, .NET restore/build, browser tests and Visual Studio F5 execution could not be performed here. The first-run checklist above is necessary; no successful runtime build or production readiness is claimed.
+## 5. Update the SAME GitHub repo (no new repo)
+
+The original workflow deploys branch `master` to GitHub Pages under `/portfolio/`. The replacement workflow retains this deployment. First run and inspect the new site locally. Use a fresh clone, not the downloaded ZIP as a new Git repo, to keep history. In PowerShell:
+
+```powershell
+cd C:\Projects
+# Replace URL with the actual HTTPS clone URL from your existing repository.
+git clone https://github.com/YOUR-USERNAME/portfolio.git portfolio-existing
+cd portfolio-existing
+git switch master
+git status
+git branch backup-before-java-migration
+```
+
+Make sure the working tree is clean. Set the following path to the folder you extracted, e.g. `C:\Projects\portfolio-java`. Copy only the replacement files (including hidden `.github` workflow) and remove tracked legacy source:
+
+```powershell
+$src = 'C:\Projects\portfolio-java'
+git rm -r -- Portfolio.Server DheerajPortfolio.sln
+Copy-Item "$src\frontend" . -Recurse -Force
+Copy-Item "$src\backend" . -Recurse -Force
+Copy-Item "$src\.github" . -Recurse -Force
+Copy-Item "$src\README.md", "$src\compose.yaml", "$src\.env.example", "$src\.gitignore", "$src\.gitattributes" . -Force
+cd frontend
+npm install
+npm run build
+cd ..
+git status
+git add -A
+git diff --cached --stat
+git commit -m "Migrate portfolio to React and Java Spring Boot"
+git push origin master
+```
+
+If your actual branch is not master, adjust both the commands and workflow trigger. If repository name/path differs from `portfolio`, change `PORTFOLIO_BASE` in `.github/workflows/deploy.yml` (custom domain or user site usually `/`). In GitHub: Settings → Pages → Build and deployment → Source: GitHub Actions. Open Actions and inspect `Deploy Portfolio`. After success, open the URL shown in Settings → Pages. For the original project path it is usually `https://YOUR-USERNAME.github.io/portfolio/`. Do not force push. If repository rules require a pull request, create one instead of pushing directly.
+
+**GitHub Pages is static hosting.** It runs the React frontend only. Spring Boot/MySQL remain local until you deploy them to a Java-capable host and configure secure HTTPS API routing. The live site's form retains the existing Formspree endpoint found in the original code (`https://formspree.io/f/moedzbzj`). Confirm you still control that endpoint and can receive submissions. For a static site without Formspree, direct email links work; configure a mailto fallback in the code before publishing if you do not want third-party delivery. No live messages were sent in migration tests. The old optional SMTP implementation is not carried over; the new Java API supports a MySQL inbox instead. If deploying the Java API separately, configure CORS or a same-origin reverse proxy and a suitable rate limiter, HTTPS, privacy rules, credentials and backups before collecting real visitor information. Do not expose MySQL to the public internet.
+
+## 6. What to edit
+
+- `frontend/src/data.js`: profile, skills, past projects, experience (including family business), education, certifications.
+- `frontend/src/main.jsx`: React UI and page navigation. Hash-based case study URLs work on GitHub Pages; the workflow copies the HTML shell to `404.html` for legacy path compatibility.
+- `frontend/src/styles.css`: original CSS, unchanged.
+- `frontend/public/assets/resume/Dheeraj_M_Katwe_Resume.pdf`: exact uploaded Dheeraj Katwe.pdf. Download buttons in header, hero, resume banner and footer all point to this file. Replace with a new PDF at the same path to update.
+- `backend/src/main/java/dev/dheeraj/portfolio/`: Spring Boot REST controller, entity and repository.
+- `backend/src/main/resources/`: default and inbox profile settings.
+- `.github/workflows/deploy.yml`: React deployment to existing Pages site.
+
+Review the public PDF (contains your phone/email), historical project facts and any availability details before pushing. The latest resume does not list the old portfolio projects, but they were retained as clearly labeled past work to preserve the existing design. Their original stacks are not falsely relabeled as Java. Family business is separate from IT experience. No actual client project code or real project screenshots were included in your original source; preview dashboards remain conceptual.
+
+## 7. Verification checklist
+
+- Source JSX/JS syntax checked using TypeScript's transpiler; no diagnostics.
+- Original stylesheet compared byte-for-byte; unchanged.
+- Resume PDF compared byte-for-byte; exact match.
+- Local `npm install`, `npm run build`, Maven tests and runtime database/browser checks **not executed successfully in the authoring environment**: npm registry DNS inaccessible, Maven not installed. Run the commands above on your machine before pushing. No lockfile is included because registry access was unavailable; generate it with `npm install` and commit it.
+- Review desktop/mobile, light/dark mode, every navigation link, both case studies, back-to-top, resume download and contact form with dummy data before deployment.
+
+If something fails, copy the exact terminal error into Antigravity or ChatGPT. Common issues: Node below required version; JDK/JAVA_HOME missing; Maven not on PATH; port 5173/8080/3306 already used; Docker not running; mismatched database password; missing GitHub Pages permission. Avoid committing `.env` or credentials.

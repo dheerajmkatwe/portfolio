@@ -1,56 +1,40 @@
 name: Deploy Portfolio
-
 on:
   push:
     branches: [master]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: github-pages
   cancel-in-progress: true
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Install Angular dependencies
-        working-directory: Portfolio.Server/ClientApp
-        run: npm install
-
-      - name: Build Angular portfolio
-        working-directory: Portfolio.Server/ClientApp
-        run: npm run build -- --base-href="/portfolio/"
-
-      - name: Configure routing
-        run: |
-          cp Portfolio.Server/wwwroot/index.html Portfolio.Server/wwwroot/404.html
-
-      - name: Upload portfolio
-        uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v5
+      - name: Install dependencies
+        working-directory: frontend
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Build React portfolio
+        working-directory: frontend
+        env:
+          PORTFOLIO_BASE: /portfolio/
+        run: npm run build
+      - name: Preserve old case study links
+        run: cp frontend/dist/index.html frontend/dist/404.html
+      - uses: actions/upload-pages-artifact@v4
         with:
-          path: Portfolio.Server/wwwroot
-
+          path: frontend/dist
       - name: Deploy portfolio
         id: deployment
         uses: actions/deploy-pages@v4

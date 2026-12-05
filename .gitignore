@@ -1,9 +1,8 @@
-.vs/
-**/bin/
-**/obj/
-**/node_modules/
-**/.angular/
-**/wwwroot/
-**/dist/
+node_modules/
+dist/
+target/
 .env
-*.user
+.env.local
+.idea/
+*.iml
+.vscode/
