@@ -4,6 +4,7 @@ export const profile = {
   email: 'dheerajmkatwe@gmail.com',
   phone: '+91 9113565802',
   location: 'Hubballi, Karnataka, India',
+  locationUrl: 'https://www.google.com/maps/place/Hubballi,+Karnataka/@15.3647083,75.1239547,13z',
   portfolio: 'https://dheerajmkatwe.github.io/portfolio/',
   github: 'https://github.com/dheerajmkatwe/portfolio',
   linkedin: '',

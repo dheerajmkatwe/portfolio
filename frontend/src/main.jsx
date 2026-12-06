@@ -47,7 +47,7 @@ function Hero() {
             <ResumeLink className="button secondary">Download resume <span>↓</span></ResumeLink>
           </div>
           <div className="hero-meta">
-            <span>⌖ {profile.location}</span>
+            <a href={profile.locationUrl} target="_blank" rel="noopener noreferrer" title="View Hubballi on Google Maps">⌖ {profile.location} ↗</a>
             <span className="meta-dot" />
             <a href={home('contact')}>Let's connect →</a>
             {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
@@ -316,7 +316,7 @@ function Contact() {
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(res.status === 429 ? 'Too many requests. Please try again later.' : 'Unable to submit. Please email me directly.');
-      setStatus(endpoint.includes('formspree.io') ? 'Thank you! Your message has been submitted.' : 'Thank you! Your message has been saved to the portfolio inbox.');
+      setStatus(endpoint.includes('formspree.io') ? `Thank you! Your message has been sent directly to my email inbox (${profile.email}).` : 'Thank you! Your message has been saved to the portfolio inbox.');
       form.reset();
     } catch (err) {
       setError(true);
@@ -354,7 +354,7 @@ function Contact() {
             <span className="contact-icon">⌖</span>
             <div>
               <small>LOCATION</small>
-              <span>{profile.location}</span>
+              <a href={profile.locationUrl} target="_blank" rel="noopener noreferrer" title="Open Hubballi on Google Maps">{profile.location} ↗</a>
             </div>
           </div>
           {profile.github && (
@@ -371,6 +371,13 @@ function Contact() {
         <form className="panel contact-form" onSubmit={submit}>
           <h3>Send a message</h3>
           <p className="muted">Have a job opportunity, project idea, or question? Send me a message directly.</p>
+          <div className="delivery-note">
+            <span className="delivery-dot" aria-hidden="true" />
+            <div>
+              <strong>Direct Email Delivery Active</strong>
+              <p>Messages submitted here are delivered straight to {profile.email} via Formspree. Prefer your own mail app? Click or copy my email on the left.</p>
+            </div>
+          </div>
           <div className="form-row">
             <label>Full name<input name="name" required minLength={2} maxLength={100} placeholder="Your name" autoComplete="name" /></label>
             <label>Email address<input type="email" name="email" required maxLength={254} placeholder="you@example.com" autoComplete="email" /></label>
