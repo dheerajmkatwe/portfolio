@@ -1,28 +1,117 @@
 export const profile = {
- name: 'Dheeraj M Katwe', title: 'Aspiring Java Full Stack Developer', email: 'dheerajmkatwe@gmail.com', phone: '+91 9113565802', location: 'Hubballi, Karnataka, India', github: '', linkedin: '', resume: import.meta.env.BASE_URL + 'assets/resume/Dheeraj_M_Katwe_Resume.pdf', availability: 'Open to entry-level software development opportunities.',
- intro: 'Aspiring Java Full Stack Developer with six months of professional technical support experience. Currently developing skills in Core Java, Spring Boot, React.js, HTML, CSS, JavaScript, MySQL and RESTful APIs.',
- about: 'I hold a Bachelor’s degree in Artificial Intelligence and Machine Learning and have six months of professional experience as a Technical Support Engineer. I am familiar with OOP, data structures, database management, software testing and Git. My background includes practical exposure to web application and SaaS product development. I am seeking an entry-level software development opportunity to contribute and grow professionally.',
- family: 'Following my graduation, I supported my father in our family-owned Shamiyana business and am now genuinely committed to building a long-term career in the IT industry through continuous learning and technical upskilling.',
- highlights: 'Motivated and adaptable engineering graduate with 6 months of professional experience in technical support, troubleshooting, and problem-solving, along with practical exposure to software development. Currently upskilling in Java Full Stack Development through continuous learning and hands-on practice.',
- declaration: 'I hereby declare that the information provided in this resume is true and correct to the best of my knowledge and belief.'
+  name: 'Dheeraj M Katwe',
+  title: 'Aspiring Java Full Stack Developer',
+  email: 'dheerajmkatwe@gmail.com',
+  phone: '+91 9113565802',
+  location: 'Hubballi, Karnataka, India',
+  portfolio: 'https://dheerajmkatwe.github.io/portfolio/',
+  github: 'https://github.com/dheerajmkatwe/portfolio',
+  linkedin: '',
+  resume: import.meta.env.BASE_URL + 'assets/resume/Dheeraj_M_Katwe_Resume.pdf',
+  availability: 'Seeking an entry-level software development opportunity to apply technical knowledge and grow professionally.',
+  intro: 'Aspiring Java Full Stack Developer with a Bachelor’s degree in Artificial Intelligence and Machine Learning and six months of professional experience as a Technical Support Engineer. Currently developing skills in Core Java, Spring Boot, React.js, MySQL and RESTful API development.',
+  about: 'Aspiring Java Full Stack Developer with a Bachelor’s degree in Artificial Intelligence and Machine Learning and six months of professional experience as a Technical Support Engineer. Currently developing skills in Core Java, Spring Boot, React.js, MySQL and RESTful API development.',
+  summaryDetails: 'Hands-on experience in full-stack application development, database integration, API testing, containerization and cloud deployment through a personal portfolio project. Seeking an entry-level software development opportunity to apply technical knowledge and grow professionally.',
+  family: 'Supported daily operations in the family-owned Shamiyana and Event Services business after graduation from 2025 – 2026 (Present) & actively upskilling in Java Full Stack Development to pursue a career in the IT industry.'
 };
+
 export const skills = [
- {number:'01',label:'Languages',icon:'{ }',items:['Java','JavaScript','SQL']},
- {number:'02',label:'Frontend',icon:'</>',items:['HTML5','CSS3','React.js']},
- {number:'03',label:'Backend & APIs',icon:'↔',items:['Spring Boot','Spring MVC','RESTful APIs']},
- {number:'04',label:'Database & data access',icon:'▤',items:['MySQL','JDBC','Hibernate','Spring Data JPA']},
- {number:'05',label:'Development tools',icon:'⌘',items:['Git','GitHub','IntelliJ IDEA','Antigravity','Maven','Postman']},
- {number:'06',label:'Containerization',icon:'▦',items:['Docker','Docker Compose (Basics)']},
- {number:'07',label:'Testing',icon:'✓',items:['Manual Testing','API Testing']},
- {number:'08',label:'Core concepts',icon:'◇',items:['OOP','DSA','DBMS','SDLC','Agile','Debugging','Problem-Solving']}
+  { number: '01', label: 'Languages', icon: '{ }', items: ['Java (Basics)', 'JavaScript (Basics)', 'SQL (Basics)'] },
+  { number: '02', label: 'Frontend', icon: '</>', items: ['HTML5', 'CSS3', 'React.js'] },
+  { number: '03', label: 'Backend', icon: '↔', items: ['Spring Boot', 'Spring MVC', 'RESTful APIs'] },
+  { number: '04', label: 'Database & Data Access', icon: '▤', items: ['MySQL', 'JDBC', 'Hibernate', 'Spring Data JPA'] },
+  { number: '05', label: 'Version Control', icon: '⇄', items: ['Git', 'GitHub'] },
+  { number: '06', label: 'Development Tools', icon: '⌘', items: ['Google Antigravity', 'Maven', 'Vite', 'Postman'] },
+  { number: '07', label: 'Testing', icon: '✓', items: ['Manual Testing', 'API Testing'] },
+  { number: '08', label: 'Containerization', icon: '▦', items: ['Docker', 'Docker Compose (Basics)'] },
+  { number: '09', label: 'Deployment Tools & CI/CD', icon: '▲', items: ['GitHub Pages', 'GitHub Actions', 'Railway (Basics)'] },
+  { number: '10', label: 'Integration', icon: '⊕', items: ['Formspree'] },
+  { number: '11', label: 'Core Concepts', icon: '◇', items: ['OOP', 'DSA', 'DBMS', 'SDLC', 'Agile', 'Debugging', 'Problem-Solving'] }
 ];
+
+export const projects = [
+  {
+    slug: 'personal-portfolio',
+    number: '01',
+    title: 'Personal Portfolio Website — Java Full Stack',
+    time: 'December 2026',
+    category: 'Full Stack / Web Application',
+    description: 'A responsive personal portfolio website built with React and Spring Boot, featuring MySQL contact persistence, Formspree email notifications, Postman-tested REST APIs, and automated cloud deployment.',
+    features: [
+      'Developed a responsive personal portfolio website showcasing professional experience, technical skills, education and certifications.',
+      'Implemented Spring Boot REST APIs and integrated MySQL using JDBC, Hibernate and Spring Data JPA for contact message storage.',
+      'Integrated Formspree for email notifications and performed GET and POST API testing using Postman.',
+      'Deployed the frontend using GitHub Pages and GitHub Actions, and successfully tested backend and MySQL cloud deployment on Railway.'
+    ],
+    stack: [
+      'Java',
+      'Spring Boot',
+      'React.js',
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'MySQL',
+      'JDBC',
+      'Hibernate',
+      'Spring Data JPA',
+      'REST APIs',
+      'Maven',
+      'Docker',
+      'Git',
+      'GitHub'
+    ],
+    github: 'https://github.com/dheerajmkatwe/portfolio',
+    demo: 'https://dheerajmkatwe.github.io/portfolio/'
+  }
+];
+
 export const experience = [
- {title:'Family Business Support – Shamiyana & Event Services', time:'July 2025 – Present',place:'Family Business Experience',points:[profile.family]},
- {title:'Technical Support Engineer',time:'Feb 2022 – Jul 2022',place:'Aargees Business Solutions · Hubballi, India',points:['Troubleshot and resolved software, application, and technical issues.','Performed root cause analysis and provided effective solutions.','Assisted users with software usage, configuration, and technical queries.','Documented technical issues, troubleshooting procedures, and resolutions.','Developed problem-solving, communication, and customer-support skills.']}
+  {
+    title: 'Family Business Experience – Shamiyana & Event Services',
+    time: '2025 – 2026 (Present)',
+    place: 'Family-Owned Business',
+    points: [profile.family]
+  },
+  {
+    title: 'Technical Support Engineer',
+    time: 'Feb 2022 – Jul 2022',
+    place: 'Aargees Business Solution · Hubballi, India',
+    points: [
+      'Troubleshot and resolved technical and application-related issues.',
+      'Assisted users with software usage, configuration, and technical queries.',
+      'Identified root causes and provided appropriate solutions.',
+      'Developed strong problem-solving, communication, and customer-support skills.',
+      'Documented technical issues, troubleshooting procedures, and resolutions for future reference.'
+    ]
+  }
 ];
+
 export const education = [
-  { title:'B.E. — Artificial Intelligence & Machine Learning', institution:'G M Institute of Technology, Davangere', time:'Jan 2023 – Jun 2025', gpa:'7.9 / 10' },
-  { title:'Diploma — Computer Science & Engineering', institution:'Government Polytechnic Hubli', time:'Jun 2018 – Nov 2021', gpa:'8.3 / 10' }
+  {
+    title: 'Bachelor of Engineering (B.E.) in Artificial Intelligence & Machine Learning',
+    institution: 'G M Institute Of Technology, Davangere',
+    time: 'Jan 2023 – Jun 2025',
+    gpa: '7.9 / 10'
+  },
+  {
+    title: 'Diploma in Computer Science & Engineering',
+    institution: 'Government Polytechnic Hubli, Hubli',
+    time: 'Jun 2018 – Nov 2021',
+    gpa: '8.3 / 10'
+  }
 ];
-export const certifications = [ {title:'Machine Learning Internship',org:'Karunadu Technologies Pvt. Ltd.',url:''}, {title:'Full Stack Developer',org:'Sookshmas E-Learning Private Limited Company',url:''} ];
-export const principles = [ {title:'Clean, maintainable code',text:'Readable, reusable and structured implementations.'}, {title:'Problem-first thinking',text:'Understand the business requirement before choosing the solution.'}, {title:'User-focused development',text:'Simplify workflows and make interfaces easier to use.'}, {title:'Continuous improvement',text:'Learn, debug and refine development practices.'} ];
+
+export const certifications = [
+  {
+    title: 'Full Stack Developer',
+    org: 'Sookshmas E-Learning Private Limited Company',
+    url: ''
+  }
+];
+
+export const principles = [
+  { title: 'Clean, maintainable code', text: 'Readable, reusable and structured implementations.' },
+  { title: 'Problem-first thinking', text: 'Understand the business requirement before choosing the solution.' },
+  { title: 'User-focused development', text: 'Simplify workflows and make interfaces easier to use.' },
+  { title: 'Continuous improvement', text: 'Learn, debug and refine development practices.' }
+];
