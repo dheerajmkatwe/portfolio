@@ -368,26 +368,25 @@ function Contact() {
           )}
           <p className="muted" role="status">{copyStatus}</p>
         </div>
-        <form className="panel contact-form" onSubmit={submit}>
-          <h3>Send a message</h3>
-          <p className="muted">Have a job opportunity, project idea, or question? Send me a message directly.</p>
+        <div>
+          <form className="panel contact-form" onSubmit={submit}>
+            <h3>Send a message</h3>
+            <p className="muted">Have a job opportunity, project idea, or question? Send me a message directly.</p>
+            <div className="form-row">
+              <label>Full name<input name="name" required minLength={2} maxLength={100} placeholder="Your name" autoComplete="name" /></label>
+              <label>Email address<input type="email" name="email" required maxLength={254} placeholder="you@example.com" autoComplete="email" /></label>
+            </div>
+            <label>Subject<input name="subject" required minLength={3} maxLength={150} placeholder="Job opportunity, project, or hello" /></label>
+            <label>Message<textarea name="message" required minLength={10} maxLength={3000} rows={5} placeholder="Tell me what you have in mind..." /></label>
+            <div className="honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+            <button className="button primary" type="submit" disabled={busy}>{busy ? 'Sending...' : 'Send message'} <span aria-hidden="true">↗</span></button>
+            {status && <p className={'form-status' + (error ? ' error' : '')} role="status">{status}</p>}
+          </form>
           <div className="delivery-note">
             <span className="delivery-dot" aria-hidden="true" />
-            <div>
-              <strong>Direct Email Delivery Active</strong>
-              <p>Messages submitted here are delivered straight to {profile.email} via Formspree. Prefer your own mail app? Click or copy my email on the left.</p>
-            </div>
+            <span><strong>Direct Email Delivery</strong> — Sent straight to {profile.email}</span>
           </div>
-          <div className="form-row">
-            <label>Full name<input name="name" required minLength={2} maxLength={100} placeholder="Your name" autoComplete="name" /></label>
-            <label>Email address<input type="email" name="email" required maxLength={254} placeholder="you@example.com" autoComplete="email" /></label>
-          </div>
-          <label>Subject<input name="subject" required minLength={3} maxLength={150} placeholder="Job opportunity, project, or hello" /></label>
-          <label>Message<textarea name="message" required minLength={10} maxLength={3000} rows={5} placeholder="Tell me what you have in mind..." /></label>
-          <div className="honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-          <button className="button primary" type="submit" disabled={busy}>{busy ? 'Sending...' : 'Send message'} <span aria-hidden="true">↗</span></button>
-          {status && <p className={'form-status' + (error ? ' error' : '')} role="status">{status}</p>}
-        </form>
+        </div>
       </div>
     </section>
   );
