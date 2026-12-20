@@ -68,12 +68,6 @@ export const projects = [
 
 export const experience = [
   {
-    title: 'MIS & Technical Executive (Contract)',
-    time: '14 December 2026 – Present',
-    place: 'Hubballi Diesel Loco Shed (UBL) · South Western Railway',
-    points: ['Support day-to-day MIS reporting in the loco shed control room.']
-  },
-  {
     title: 'Family Business Experience – Shamiyana & Event Services',
     time: '2025 – 2026 (Present)',
     place: 'Family-Owned Business',
