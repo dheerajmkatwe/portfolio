@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { profile, skills, projects, experience, education, certifications } from './data.js';
-import locomotive from './locomotive.svg';
+import { profile, skills, projects, experience, education, certifications, principles } from './data.js';
 import './styles.css';
 
 const nav = [
@@ -23,48 +22,69 @@ function ResumeLink({ children, className }) {
 }
 
 function Hero() {
-  const current = experience[0];
+  const lines = [
+    <> <b>const</b> developer = <span className="plain">{'{'}</span></>,
+    <>  name: <em>'Dheeraj M Katwe'</em>,</>,
+    <>  role: <em>'Aspiring Java Full Stack'</em>,</>,
+    <>  support: <em>'6 months'</em>,</>,
+    <>  frontend: [<em>'React.js'</em>],</>,
+    <>  backend: [<em>'Java', 'Spring Boot'</em>],</>,
+    <>  database: <em>'MySQL'</em>,</>,
+    <>  focus: <em>'Full-stack &amp; Cloud'</em></>,
+    <>{'};'} <span className="cursor" /></>
+  ];
+
   return (
     <section id="home" className="hero">
       <div className="shell hero-grid">
         <div className="hero-text">
-          <Eyebrow>HUBBALLI  /  KARNATAKA <span className="label-line" /></Eyebrow>
+          <Eyebrow>HELLO, WORLD! <span className="label-line" /></Eyebrow>
           <h1>Hi, I'm Dheeraj <span className="hero-last">M Katwe<span className="accent">.</span></span></h1>
-          <p className="hero-role"><span className="accent">MIS</span> &amp; Technical Executive</p>
+          <p className="hero-role">Aspiring <span className="accent">Java</span> Full Stack Developer</p>
           <p className="hero-description">{profile.intro}</p>
           <div className="hero-actions">
-            <a className="button primary" href={home('experience')}>View experience <span>↗</span></a>
+            <a className="button primary" href={home('projects')}>Explore my projects <span>↗</span></a>
             <ResumeLink className="button secondary">Download resume <span>↓</span></ResumeLink>
           </div>
           <div className="hero-meta">
-            <a href={profile.locationUrl} target="_blank" rel="noopener noreferrer" title="View Hubballi on Google Maps">⌖ Hubballi, Karnataka ↗</a>
+            <a href={profile.locationUrl} target="_blank" rel="noopener noreferrer" title="View Hubballi on Google Maps">⌖ {profile.location} ↗</a>
             <span className="meta-dot" />
             <a href={home('contact')}>Let's connect →</a>
             {profile.github && <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
             {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>}
           </div>
+          <p className="muted">{profile.availability}</p>
         </div>
         <div className="hero-visual">
-          <div className="rail-card">
-            <div className="rail-top">
-              <span>South Western Railway</span>
-              <span className="rail-current">Current role</span>
+          <div className="code-card">
+            <div className="code-top">
+              <div className="window-dots"><i /><i /><i /></div>
+              <span>developer.js</span>
+              <span>JS</span>
             </div>
-            <div className="rail-scene">
-              <img src={locomotive} alt="" width="640" height="214" />
+            <div className="code-body">
+              {lines.map((x, i) => (
+                <div className="line" key={i}>
+                  <i>{String(i + 1).padStart(2, '0')}</i>
+                  <code>{x}</code>
+                </div>
+              ))}
             </div>
-            <div className="rail-bottom">
-              <div className="rail-location"><strong>UBL</strong><span>Hubballi Diesel Loco Shed<br />Control room · {current.type}</span></div>
-              <p>{current.time}</p>
+            <div className="code-footer">
+              <span><i /> Ready to build</span>
+              <span>UTF-8 &nbsp; JavaScript</span>
             </div>
+          </div>
+          <div className="floating-stack">
+            {['Java', 'Spring Boot', 'React.js', 'MySQL'].map(s => <span key={s}>{s}</span>)}
           </div>
         </div>
       </div>
       <div className="shell stat-grid">
-        <div><strong>MIS</strong><small>Railway control room</small></div>
-        <div><strong>6<span> months</span></strong><small>Technical support experience</small></div>
+        <div><strong>6<span> mos</span></strong><small>Technical support experience</small></div>
+        <div><strong>01<span> /</span></strong><small>Full Stack portfolio project</small></div>
         <div><strong>B.E.</strong><small>AI &amp; Machine Learning</small></div>
-        <div><strong>Diploma</strong><small>Computer Science &amp; Engineering</small></div>
+        <div><strong>Java<span> Stack</span></strong><small>Spring Boot, React &amp; MySQL</small></div>
       </div>
     </section>
   );
@@ -79,7 +99,7 @@ function Home() {
           <Eyebrow>01 / ABOUT</Eyebrow>
           <div className="about-grid">
             <div>
-              <h2>From technical support to <em>railway MIS.</em></h2>
+              <h2>Building solutions that <em>make a difference.</em></h2>
               <p className="section-copy">{profile.about}</p>
               <p className="section-copy">{profile.summaryDetails}</p>
               <a className="text-link" href={home('experience')}>Explore my journey ↗</a>
@@ -89,9 +109,8 @@ function Home() {
               <dl>
                 {[
                   ['Based in', 'Hubballi, Karnataka, India'],
-                  ['Current role', profile.title],
-                  ['Workplace', 'UBL · Control room'],
-                  ['Joined', '14 December 2026'],
+                  ['Specialization', 'Java Full Stack (Spring Boot & React)'],
+                  ['Experience', '6 months technical support'],
                   ['Education', 'B.E. — AI & ML (7.9 / 10)']
                 ].map(([k, v]) => (
                   <div key={k}>
@@ -100,17 +119,27 @@ function Home() {
                   </div>
                 ))}
               </dl>
+              <div className="fact-note"><span className="accent">{'</>'}</span> Turning ideas into useful software.</div>
             </div>
+          </div>
+          <div className="principles-grid">
+            {principles.map((p, i) => (
+              <div className="mini-panel" key={p.title}>
+                <span className="accent">0{i + 1} /</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       <section id="skills" className="section section-alt">
         <div className="shell">
-          <Eyebrow>02 / SKILLS</Eyebrow>
+          <Eyebrow>02 / TECHNICAL SKILLS</Eyebrow>
           <div className="section-heading">
-            <h2>Reporting <em>&amp; support.</em></h2>
-            <p className="section-copy">My work involves keeping records, helping users and documenting how issues were resolved.</p>
+            <h2>My technical <em>toolkit.</em></h2>
+            <p className="section-copy">Skills and tools applied through hands-on full-stack application development, database integration, API testing, containerization, and cloud deployment.</p>
           </div>
           <div className="skills-grid">
             {skills.map(s => (
@@ -137,10 +166,7 @@ function Home() {
                 <span className="timeline-dot" />
                 <div className="timeline-heading">
                   <div>
-                    <div className="role-date">
-                      <span className="mono accent">{e.time}</span>
-                      {e.type && <span className="contract-type">{e.type}</span>}
-                    </div>
+                    <span className="mono accent">{e.time}</span>
                     <h3>{e.title}</h3>
                     <p className="muted">{e.place}</p>
                   </div>
@@ -160,6 +186,7 @@ function Home() {
           <Eyebrow>04 / PROJECTS</Eyebrow>
           <div className="section-heading">
             <h2>Featured <em>project.</em></h2>
+            <p className="section-copy">Hands-on full-stack application development, REST API integration, testing, and cloud deployment.</p>
           </div>
           {projects.map(p => (
             <article className="panel project-card" key={p.slug}>
@@ -170,6 +197,10 @@ function Home() {
                 </div>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
+                <ul className="feature-list">
+                  {p.features.map(f => <li key={f}>{f}</li>)}
+                </ul>
+                <Tags items={p.stack} />
                 <div className="hero-actions">
                   {p.demo && <a className="button primary small" href={p.demo} target="_blank" rel="noopener noreferrer">Live Portfolio ↗</a>}
                   {p.github && <a className="button secondary small" href={p.github} target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>}
@@ -188,10 +219,7 @@ function Home() {
             {education.map(e => (
               <article className="panel education-card" key={e.title}>
                 <span className="skill-icon">◇</span>
-                <div className="role-date">
-                      <span className="mono accent">{e.time}</span>
-                      {e.type && <span className="contract-type">{e.type}</span>}
-                    </div>
+                <span className="mono accent">{e.time}</span>
                 <h3>{e.title}</h3>
                 <p>{e.institution}</p>
                 <div className="gpa">GPA <strong>{e.gpa}</strong></div>
@@ -218,7 +246,7 @@ function Home() {
             <div>
               <span className="eyebrow">RESUME / PDF</span>
               <h3>Interested in my professional profile?</h3>
-              <p>My work experience, skills and education in a one-page résumé.</p>
+              <p>Explore my experience, technical skills, projects and education in one document.</p>
             </div>
             <div className="hero-actions">
               <ResumeLink className="button primary">Download PDF ↓</ResumeLink>
@@ -303,8 +331,8 @@ function Contact() {
       <div className="shell contact-grid">
         <div>
           <Eyebrow>07 / CONTACT</Eyebrow>
-          <h2>Let's <em>connect.</em></h2>
-          <p className="section-copy">For opportunities in MIS reporting, railway operations or technical support, reach me by email or through the form.</p>
+          <h2>Let's build something <em>together.</em></h2>
+          <p className="section-copy">Interested in my work? I'm happy to connect with software development teams, recruiters and businesses.</p>
           <div className="contact-method">
             <span className="contact-icon">@</span>
             <div>
@@ -436,7 +464,7 @@ function App() {
       <div className="progress" style={{ width: `${progress}%` }} />
       <header className="header">
         <div className="shell nav">
-          <a className="brand" href={home()} onClick={() => setMenu(false)}><span className="brand-mark" aria-hidden="true">DK</span><span>dheeraj<span className="accent">.katwe</span></span></a>
+          <a className="brand" href={home()} onClick={() => setMenu(false)}><span className="brand-mark">{'</>'}</span><span>dheeraj<span className="accent">.dev</span></span></a>
           <button className="mobile-toggle icon-btn" type="button" onClick={() => setMenu(v => !v)} aria-expanded={menu} aria-controls="navigation" aria-label="Toggle navigation">☰</button>
           <nav id="navigation" className={menu ? 'open' : ''} aria-label="Main navigation">
             {nav.map(([id, label]) => (
@@ -455,8 +483,8 @@ function App() {
       <footer className="footer">
         <div className="shell footer-inner">
           <div>
-            <a className="brand" href={home()}><span className="brand-mark" aria-hidden="true">DK</span>dheeraj<span className="accent">.katwe</span></a>
-            <p>Railway MIS &amp; technical support.</p>
+            <a className="brand" href={home()}><span className="brand-mark">{'</>'}</span>dheeraj<span className="accent">.dev</span></a>
+            <p>Building practical digital solutions.</p>
           </div>
           <div className="footer-links">
             <a href={home('experience')}>Experience</a>
