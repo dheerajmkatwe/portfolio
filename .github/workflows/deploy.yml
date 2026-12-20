@@ -23,6 +23,7 @@ jobs:
         working-directory: frontend
         env:
           PORTFOLIO_BASE: /portfolio/
+          VITE_CONTACT_ENDPOINT: ${{ vars.VITE_CONTACT_ENDPOINT }}
         run: npm run build
       - name: Preserve old case study links
         run: cp frontend/dist/index.html frontend/dist/404.html && touch frontend/dist/.nojekyll

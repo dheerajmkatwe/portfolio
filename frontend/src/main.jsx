@@ -294,7 +294,7 @@ function Contact() {
     setError(false);
     setStatus('');
     try {
-      const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT || (import.meta.env.DEV ? '/api/contact' : 'https://formspree.io/f/moedzbzj');
+      const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT?.trim() || (import.meta.env.DEV ? '/api/contact' : 'https://formspree.io/f/moedzbzj');
       if (endpoint === '/api/contact') {
         let mode = 'mailto';
         try {
@@ -316,7 +316,14 @@ function Contact() {
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(res.status === 429 ? 'Too many requests. Please try again later.' : 'Unable to submit. Please email me directly.');
-      setStatus(endpoint.includes('formspree.io') ? 'Thank you! Your message has been sent directly to my email inbox.' : 'Thank you! Your message has been saved to the portfolio inbox.');
+      const result = await res.json().catch(() => null);
+      setStatus(
+        endpoint.includes('formspree.io')
+          ? 'Thank you! Your message has been sent directly to my email inbox.'
+          : result?.formspree === 'accepted'
+            ? 'Thank you! Your message has been saved and sent directly to my email inbox.'
+            : 'Thank you! Your message has been saved to the portfolio inbox.'
+      );
       form.reset();
     } catch (err) {
       setError(true);

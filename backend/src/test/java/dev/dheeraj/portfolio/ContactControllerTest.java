@@ -22,4 +22,15 @@ class ContactControllerTest {
     {"name":"Test User","email":"test@example.com","subject":"Test message","message":"This is a local test.","website":""}
     """)).andExpect(status().isServiceUnavailable());
  }
+ @Test void corsAllowsConfiguredPortfolioOriginAndBlocksUntrustedOrigin() throws Exception {
+  mvc.perform(options("/api/contact")
+    .header("Origin", "https://dheerajmkatwe.github.io")
+    .header("Access-Control-Request-Method", "POST")
+    .header("Access-Control-Request-Headers", "Content-Type"))
+    .andExpect(status().isOk())
+    .andExpect(header().string("Access-Control-Allow-Origin", "https://dheerajmkatwe.github.io"));
+  mvc.perform(get("/api/health")
+    .header("Origin", "https://evil.example"))
+    .andExpect(status().isForbidden());
+ }
 }
